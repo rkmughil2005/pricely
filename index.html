@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Pricely — Compare prices across Amazon, Flipkart, Meesho, Myntra and Nykaa. Find the best deal instantly."/>
+<title>Pricely — Smart Price Comparison for Indian Shoppers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<link rel="stylesheet" href="css/global.css"/>
+<style>
+/* ════════════════════════════════════
+   GLOBAL
+════════════════════════════════════ */
+.btn-primary {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;background:var(--blue);color:#fff;
+  border:none;border-radius:var(--r8);font-size:14px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all var(--ease);
+  text-decoration:none;white-space:nowrap;
+}
+.btn-primary:hover { background:var(--blue-h); transform:translateY(-1px); box-shadow:0 6px 24px rgba(59,123,255,.3); }
+.btn-primary:active { transform:translateY(0); }
+.btn-primary:disabled { opacity:.5;cursor:not-allowed;transform:none;box-shadow:none; }
+.btn-primary svg { width:15px;height:15px; }
+
+.btn-ghost {
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;background:transparent;color:var(--t1);
+  border:1px solid var(--line2);border-radius:var(--r8);
+  font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;
+  transition:all var(--ease);text-decoration:none;
+}
+.btn-ghost:hover { background:rgba(255,255,255,.05);border-color:var(--line3); }
+
+.spin { display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ════════════════════════════════════
+   NAVBAR
+════════════════════════════════════ */
+.navbar {
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(1.5rem, calc((100vw - 1200px)/2));
+  background:rgba(7,8,9,.85);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--line);
+}
+.nb-logo { display:flex;align-items:center;gap:9px;text-decoration:none; }
+.nb-logo-icon {
+  width:30px;height:30px;border-radius:var(--r8);
+  background:var(--blue);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nb-logo-icon svg { width:16px;height:16px;color:#fff; }
+.nb-logo-name { font-size:16px;font-weight:700;color:var(--t1);letter-spacing:-.3px; }
+.nb-center { display:flex;align-items:center;gap:4px; }
+.nb-link {
+  padding:7px 14px;border-radius:var(--r8);font-size:13px;font-weight:500;
+  color:var(--t2);background:none;border:none;cursor:pointer;font-family:inherit;
+  transition:color var(--ease);text-decoration:none;
+}
+.nb-link:hover { color:var(--t1); }
+.nb-right { display:flex;align-items:center;gap:10px; }
+.nb-signin {
+  padding:7px 18px;background:rgba(255,255,255,.06);color:var(--t1);
+  border:1px solid var(--line2);border-radius:var(--r8);
+  font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;
+  transition:all var(--ease);
+}
+.nb-signin:hover { background:rgba(255,255,255,.1);border-color:var(--line3); }
+.nb-getstarted {
+  padding:7px 18px;background:var(--blue);color:#fff;
+  border:none;border-radius:var(--r8);
+  font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:all var(--ease);
+}
+.nb-getstarted:hover { background:var(--blue-h); }
+
+/* ════════════════════════════════════
+   HERO
+════════════════════════════════════ */
+.hero-section {
+  padding:140px max(1.5rem,calc((100vw - 1200px)/2)) 80px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+/* Mesh bg */
+.hero-section::before {
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59,123,255,.14) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 30% at 20% 40%, rgba(139,92,246,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 40%, rgba(34,197,94,.04) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+/* Dot grid */
+.hero-section::after {
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+  pointer-events:none;z-index:0;
+}
+.hero-inner { position:relative;z-index:1; }
+.hero-badge {
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(59,123,255,.1);border:1px solid rgba(59,123,255,.22);
+  border-radius:999px;padding:5px 16px;
+  font-size:12px;font-weight:500;color:#93c5fd;
+  margin-bottom:1.75rem;letter-spacing:.2px;
+}
+.hero-badge-dot { width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+.hero-h1 {
+  font-size:clamp(36px,6.5vw,72px);
+  font-weight:800;line-height:1.06;letter-spacing:-2.5px;
+  color:var(--t1);margin-bottom:1.25rem;
+}
+.hero-h1 .grad {
+  background:linear-gradient(135deg, #3b7bff 0%, #8b5cf6 50%, #06b6d4 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub {
+  font-size:18px;color:var(--t2);line-height:1.7;
+  max-width:540px;margin:0 auto 2.5rem;font-weight:400;
+}
+.hero-actions { display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap; }
+.hero-meta {
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+  margin-top:2.5rem;flex-wrap:wrap;
+}
+.hero-meta-item { display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);font-weight:500; }
+.hero-meta-item svg { width:14px;height:14px;color:var(--green); }
+.hero-sep { width:1px;height:14px;background:var(--line2); }
+
+/* Platform logos */
+.plat-strip {
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:2rem;flex-wrap:wrap;
+}
+.plat-chip {
+  padding:5px 14px;border-radius:var(--r6);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  font-size:12px;font-weight:600;color:var(--t3);letter-spacing:.3px;
+}
+
+/* ════════════════════════════════════
+   PRODUCT SHOWCASE
+════════════════════════════════════ */
+.showcase-section {
+  padding:0 max(1.5rem,calc((100vw - 1200px)/2)) 80px;
+}
+.showcase-frame {
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r14);overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.55);
+}
+.showcase-bar {
+  background:var(--bg3);border-bottom:1px solid var(--line);
+  padding:10px 16px;display:flex;align-items:center;gap:10px;
+}
+.sf-dots { display:flex;gap:5px; }
+.sf-dot { width:10px;height:10px;border-radius:50%; }
+.sf-url {
+  flex:1;background:rgba(255,255,255,.04);border-radius:5px;
+  height:20px;max-width:280px;margin:0 auto;
+  display:flex;align-items:center;padding:0 10px;
+}
+.sf-url-text { font-size:11px;color:var(--t3); }
+.showcase-grid {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--line);
+}
+.sc-cell {
+  background:var(--bg3);position:relative;overflow:hidden;
+  height:180px;
+}
+.sc-cell img { width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.65) brightness(.9);display:block; }
+.sc-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,9,.85) 0%,rgba(7,8,9,.2) 60%,transparent 100%); }
+.sc-info { position:absolute;bottom:12px;left:14px;right:14px; }
+.sc-name { font-size:12px;font-weight:600;color:var(--t2);margin-bottom:2px; }
+.sc-price { font-size:15px;font-weight:700;color:var(--green); }
+.sc-plat { font-size:10px;color:var(--t3);margin-top:1px; }
+
+/* ════════════════════════════════════
+   STATS
+════════════════════════════════════ */
+.stats-section {
+  padding:0 max(1.5rem,calc((100vw - 1200px)/2)) 80px;
+}
+.stats-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);border-radius:var(--r14);overflow:hidden;
+  background:var(--line);gap:1px;
+}
+.stat-block {
+  background:var(--bg2);padding:2.5rem 2rem;text-align:center;
+}
+.stat-num { font-size:42px;font-weight:800;color:var(--t1);letter-spacing:-2px;line-height:1; }
+.stat-unit { font-size:28px;font-weight:800; }
+.stat-label { font-size:14px;color:var(--t2);margin-top:.5rem; }
+
+/* ════════════════════════════════════
+   FEATURES
+════════════════════════════════════ */
+.features-section {
+  padding:0 max(1.5rem,calc((100vw - 1200px)/2)) 80px;
+}
+.section-eyebrow {
+  font-size:11px;font-weight:700;color:var(--blue);
+  text-transform:uppercase;letter-spacing:2px;margin-bottom:.75rem;
+}
+.section-heading {
+  font-size:clamp(24px,4vw,40px);font-weight:800;
+  letter-spacing:-1.2px;color:var(--t1);margin-bottom:3rem;max-width:500px;
+}
+.feat-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r14);overflow:hidden; }
+.feat-card {
+  background:var(--bg2);padding:2rem;transition:background var(--ease);
+}
+.feat-card:hover { background:var(--bg3); }
+.feat-icon-wrap {
+  width:40px;height:40px;border-radius:var(--r10);
+  background:var(--blue-dim);border:1px solid var(--blue-brd);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;
+}
+.feat-icon-wrap svg { width:18px;height:18px;color:var(--blue); }
+.feat-title { font-size:15px;font-weight:600;color:var(--t1);margin-bottom:.5rem; }
+.feat-desc { font-size:13px;color:var(--t2);line-height:1.65; }
+
+/* ════════════════════════════════════
+   ABOUT
+════════════════════════════════════ */
+.about-section {
+  padding:0 max(1.5rem,calc((100vw - 1200px)/2)) 80px;
+}
+.about-inner {
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--r14);
+  padding:3.5rem;
+}
+.about-desc { font-size:15px;color:var(--t2);line-height:1.75;margin-bottom:1.25rem; }
+.about-list { display:flex;flex-direction:column;gap:.625rem; }
+.about-list-item { display:flex;align-items:center;gap:10px;font-size:14px;color:var(--t2); }
+.about-list-item svg { width:15px;height:15px;color:var(--green);flex-shrink:0; }
+.about-img-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;height:280px;
+}
+.about-img-cell { border-radius:var(--r10);overflow:hidden;background:var(--bg3); }
+.about-img-cell img { width:100%;height:100%;object-fit:cover;opacity:.6;filter:saturate(.7); }
+
+/* ════════════════════════════════════
+   AUTH SECTION
+════════════════════════════════════ */
+.auth-section {
+  padding:0 max(1.5rem,calc((100vw - 1200px)/2)) 80px;
+  scroll-margin-top:80px;
+}
+.auth-section-header { text-align:center;margin-bottom:3rem; }
+.auth-card {
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r14);padding:2.5rem;
+  max-width:420px;margin:0 auto;
+  box-shadow:0 0 0 1px rgba(255,255,255,.02), 0 40px 100px rgba(0,0,0,.6);
+}
+/* Tabs */
+.auth-tabs {
+  display:flex;background:rgba(255,255,255,.04);
+  border-radius:var(--r8);padding:3px;margin-bottom:2rem;
+}
+.auth-tab {
+  flex:1;padding:8px 4px;text-align:center;border-radius:var(--r6);
+  font-size:13px;font-weight:500;cursor:pointer;
+  color:var(--t3);background:none;border:none;
+  transition:all var(--ease);font-family:inherit;
+}
+.auth-tab.active { background:var(--bg4);color:var(--t1); }
+
+/* Field */
+.f-group { margin-bottom:1rem; }
+.f-label { display:block;font-size:12px;font-weight:500;color:var(--t2);margin-bottom:6px; }
+.f-wrap { position:relative; }
+.f-input {
+  width:100%;padding:11px 40px 11px 13px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line2);border-radius:var(--r8);
+  color:var(--t1);font-size:14px;font-family:inherit;
+  transition:border-color var(--ease),box-shadow var(--ease),background var(--ease);
+}
+.f-input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px var(--blue-dim);
+  background:rgba(255,255,255,.06);outline:none;
+}
+.f-input.error { border-color:var(--red);box-shadow:0 0 0 3px var(--red-dim); }
+.f-eye {
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:var(--t3);padding:3px;display:flex;align-items:center;justify-content:center;
+  transition:color var(--ease);
+}
+.f-eye:hover { color:var(--t1); }
+.f-eye svg { width:16px;height:16px;display:block; }
+
+/* Strength */
+.str-track { display:flex;gap:4px;margin-top:7px; }
+.str-seg { height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,.07);transition:background .25s; }
+.str-label { font-size:11px;color:var(--t3);margin-top:4px; }
+
+/* Between row */
+.f-between { display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem; }
+.f-remember { display:flex;align-items:center;gap:7px;font-size:13px;color:var(--t2);cursor:pointer;user-select:none; }
+.f-remember input { width:14px;height:14px;accent-color:var(--blue);cursor:pointer; }
+.f-forgot { font-size:12px;color:var(--blue);text-decoration:none; }
+.f-forgot:hover { opacity:.8; }
+
+/* Submit */
+.f-submit {
+  width:100%;padding:12px;background:var(--blue);color:#fff;
+  border:none;border-radius:var(--r8);font-size:14px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all var(--ease);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.f-submit:hover { background:var(--blue-h);transform:translateY(-1px);box-shadow:0 6px 24px rgba(59,123,255,.3); }
+.f-submit:disabled { opacity:.5;cursor:not-allowed;transform:none;box-shadow:none; }
+.f-submit:active { transform:translateY(0); }
+
+/* Divider */
+.f-divider { display:flex;align-items:center;gap:10px;margin:1.25rem 0; }
+.f-divider::before,.f-divider::after { content:'';flex:1;height:1px;background:var(--line); }
+.f-divider span { font-size:12px;color:var(--t3); }
+
+/* Social */
+.f-socials { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+.f-social {
+  padding:10px 12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);border-radius:var(--r8);
+  color:var(--t2);font-size:13px;font-weight:500;
+  font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all var(--ease);
+}
+.f-social:hover { border-color:var(--line2);color:var(--t1);background:rgba(255,255,255,.07); }
+.f-social:disabled { opacity:.4;cursor:not-allowed; }
+.f-social img { width:15px;height:15px; }
+
+/* Alert */
+.f-alert {
+  display:none;align-items:flex-start;gap:8px;
+  padding:10px 12px;border-radius:var(--r8);
+  font-size:12px;line-height:1.55;margin-bottom:1rem;
+}
+.f-alert.show { display:flex; }
+.f-alert svg { width:14px;height:14px;flex-shrink:0;margin-top:1px; }
+.alert-err { background:var(--red-dim);border:1px solid var(--red-brd);color:#fca5a5; }
+.alert-ok  { background:var(--green-dim);border:1px solid var(--green-brd);color:#86efac; }
+.alert-info{ background:var(--blue-dim);border:1px solid var(--blue-brd);color:#93c5fd; }
+
+/* Dev OTP box */
+.dev-otp-box {
+  display:none;
+  background:var(--amber-dim);border:1px solid var(--amber-brd);
+  border-radius:var(--r8);padding:14px;margin-bottom:1rem;text-align:center;
+}
+.dev-otp-box.show { display:block; }
+.dev-otp-label { font-size:11px;font-weight:600;color:var(--amber);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px; }
+.dev-otp-num { font-family:'SF Mono','Fira Mono',monospace;font-size:30px;font-weight:700;color:var(--amber);letter-spacing:10px; }
+.dev-otp-hint { font-size:11px;color:rgba(251,191,36,.65);margin-top:6px;line-height:1.5; }
+
+/* OTP input grid */
+.otp-grid { display:flex;gap:8px;justify-content:center;margin:1.25rem 0; }
+.otp-cell {
+  width:46px;height:52px;text-align:center;
+  font-size:20px;font-weight:700;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line2);border-radius:var(--r8);
+  color:var(--t1);font-family:inherit;
+  transition:border-color var(--ease),box-shadow var(--ease);
+  caret-color:var(--blue);
+}
+.otp-cell:focus { border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-dim);background:rgba(255,255,255,.06);outline:none; }
+.otp-cell.bad  { border-color:var(--red);box-shadow:0 0 0 3px var(--red-dim); }
+.otp-timer { text-align:center;font-size:12px;color:var(--t3); }
+.otp-timer span { color:var(--blue);font-weight:500; }
+.otp-bottom { display:flex;align-items:center;justify-content:space-between;margin-top:.75rem; }
+.otp-resend-btn { background:none;border:none;color:var(--blue);font-size:12px;cursor:pointer;font-family:inherit; }
+.otp-resend-btn:disabled { color:var(--t3);cursor:not-allowed; }
+.otp-back-btn { background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer;font-family:inherit; }
+.otp-back-btn:hover { color:var(--t1); }
+
+/* Card footer */
+.auth-card-foot { font-size:12px;color:var(--t3);text-align:center;margin-top:1rem;line-height:1.6; }
+.auth-card-foot a { color:var(--blue);cursor:pointer;text-decoration:none; }
+.auth-card-foot a:hover { opacity:.8; }
+
+/* ════════════════════════════════════
+   FOOTER
+════════════════════════════════════ */
+.site-footer {
+  border-top:1px solid var(--line);
+  padding:2rem max(1.5rem,calc((100vw - 1200px)/2));
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-brand { display:flex;align-items:center;gap:8px; }
+.footer-brand-icon { width:22px;height:22px;border-radius:5px;background:var(--blue);display:flex;align-items:center;justify-content:center; }
+.footer-brand-icon svg { width:12px;height:12px;color:#fff; }
+.footer-brand-name { font-size:13px;font-weight:700;color:var(--t2); }
+.footer-copy { font-size:12px;color:var(--t3);margin-top:2px; }
+.footer-links { display:flex;gap:1.5rem; }
+.footer-links a { font-size:12px;color:var(--t3);text-decoration:none;transition:color var(--ease); }
+.footer-links a:hover { color:var(--t1); }
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media(max-width:960px) {
+  .showcase-grid { grid-template-columns:1fr 1fr; }
+  .stats-grid { grid-template-columns:1fr; }
+  .feat-grid { grid-template-columns:1fr 1fr; }
+  .about-inner { grid-template-columns:1fr; gap:2rem; }
+  .about-img-grid { display:none; }
+  .nb-center { display:none; }
+}
+@media(max-width:600px) {
+  .feat-grid { grid-template-columns:1fr; }
+  .hero-h1 { letter-spacing:-1.5px; }
+  .showcase-grid { grid-template-columns:1fr 1fr; }
+  .nb-signin { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav class="navbar">
+  <a class="nb-logo" href="#">
+    <div class="nb-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <span class="nb-logo-name">Pricely</span>
+  </a>
+  <div class="nb-center">
+    <button class="nb-link" onclick="scrollTo('features')">Features</button>
+    <button class="nb-link" onclick="scrollTo('about')">About</button>
+    <button class="nb-link" onclick="scrollTo('auth-section')">Sign In</button>
+  </div>
+  <div class="nb-right">
+    <button class="nb-signin" onclick="scrollTo('auth-section');openTab('signin')">Sign In</button>
+    <button class="nb-getstarted" onclick="scrollTo('auth-section');openTab('register')">Get Started</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero-section">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Live price comparison — 5 platforms
+    </div>
+    <h1 class="hero-h1">Find the <span class="grad">best price</span><br>every single time.</h1>
+    <p class="hero-sub">Pricely compares 40+ essential products across Amazon, Flipkart, Meesho, Myntra, and Nykaa — so you always buy at the lowest price.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollTo('auth-section');openTab('register')">
+        Start for free
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="scrollTo('features')">See how it works</button>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>No credit card required</div>
+      <div class="hero-sep"></div>
+      <div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Always free</div>
+      <div class="hero-sep"></div>
+      <div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>2FA protected</div>
+    </div>
+    <div class="plat-strip">
+      <span class="plat-chip">Amazon</span>
+      <span class="plat-chip">Flipkart</span>
+      <span class="plat-chip">Meesho</span>
+      <span class="plat-chip">Myntra</span>
+      <span class="plat-chip">Nykaa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SHOWCASE
+══════════════════════════════════ -->
+<section class="showcase-section">
+  <div class="showcase-frame">
+    <div class="showcase-bar">
+      <div class="sf-dots">
+        <div class="sf-dot" style="background:#ff5f57"></div>
+        <div class="sf-dot" style="background:#febc2e"></div>
+        <div class="sf-dot" style="background:#28c840"></div>
+      </div>
+      <div class="sf-url"><span class="sf-url-text">rkmughil2005.github.io/pricely-website</span></div>
+    </div>
+    <div class="showcase-grid">
+      <div class="sc-cell">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=220&fit=crop" loading="lazy" alt=""/>
+        <div class="sc-overlay"></div>
+        <div class="sc-info"><div class="sc-name">Boho Macramé Wall Art</div><div class="sc-price">₹799</div><div class="sc-plat">Best on Meesho</div></div>
+      </div>
+      <div class="sc-cell">
+        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=220&fit=crop" loading="lazy" alt=""/>
+        <div class="sc-overlay"></div>
+        <div class="sc-info"><div class="sc-name">Linen Co-ord Set</div><div class="sc-price">₹999</div><div class="sc-plat">Best on Meesho</div></div>
+      </div>
+      <div class="sc-cell">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=220&fit=crop" loading="lazy" alt=""/>
+        <div class="sc-overlay"></div>
+        <div class="sc-info"><div class="sc-name">Vitamin C Serum 30ml</div><div class="sc-price">₹399</div><div class="sc-plat">Best on Meesho</div></div>
+      </div>
+      <div class="sc-cell">
+        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=220&fit=crop" loading="lazy" alt=""/>
+        <div class="sc-overlay"></div>
+        <div class="sc-info"><div class="sc-name">Luxury Gift Hamper</div><div class="sc-price">₹1,699</div><div class="sc-plat">Best on Meesho</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     STATS
+══════════════════════════════════ -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-block"><div class="stat-num">40<span class="stat-unit">+</span></div><div class="stat-label">Products tracked across all categories</div></div>
+    <div class="stat-block"><div class="stat-num">5</div><div class="stat-label">Shopping platforms compared in real time</div></div>
+    <div class="stat-block"><div class="stat-num">₹700<span class="stat-unit">+</span></div><div class="stat-label">Average savings per comparison</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FEATURES
+══════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="section-eyebrow">Features</div>
+  <div class="section-heading">Everything you need to stop overpaying.</div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="feat-title">Live Price Comparison</div>
+      <div class="feat-desc">See prices from all 5 platforms side by side with the cheapest option highlighted automatically.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <div class="feat-title">Instant Search</div>
+      <div class="feat-desc">Search across 40+ products by name or category with smart filters to find what you need in seconds.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+      <div class="feat-title">AI Price Advisor</div>
+      <div class="feat-desc">Ask questions like "best value under ₹500" and get personalised AI recommendations instantly.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <div class="feat-title">Analytics Dashboard</div>
+      <div class="feat-desc">Visual charts, savings leaderboards, and platform scorecards help you understand pricing trends.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="feat-title">Enterprise Security</div>
+      <div class="feat-desc">Two-factor authentication, Cloudflare WAF, rate limiting, and SSL/TLS keep your account safe.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <div class="feat-title">Maximum Savings</div>
+      <div class="feat-desc">Every product shows you the exact saving in rupees and percentage — before you even click.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-eyebrow">About Pricely</div>
+      <div class="section-heading" style="margin-bottom:1.25rem">Built for Indian shoppers.</div>
+      <p class="about-desc">Pricely was built with one goal: help Indian consumers stop overpaying. We track prices across the five biggest shopping platforms in India and tell you where to buy — in seconds.</p>
+      <p class="about-desc">From daily essentials to gifting, fashion to wellness — every product in our catalogue is mapped across all available platforms with full price transparency.</p>
+      <div class="about-list">
+        <div class="about-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>No ads, no sponsored results — just honest prices</div>
+        <div class="about-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Free forever — no hidden fees or subscriptions</div>
+        <div class="about-list-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Add your own products with one click</div>
+      </div>
+    </div>
+    <div class="about-img-grid">
+      <div class="about-img-cell"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=300&h=300&fit=crop" loading="lazy" alt=""/></div>
+      <div class="about-img-cell"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=300&h=300&fit=crop" loading="lazy" alt=""/></div>
+      <div class="about-img-cell"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=300&fit=crop" loading="lazy" alt=""/></div>
+      <div class="about-img-cell"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&h=300&fit=crop" loading="lazy" alt=""/></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     AUTH
+══════════════════════════════════ -->
+<section class="auth-section" id="auth-section">
+  <div class="auth-section-header">
+    <div class="section-eyebrow" style="text-align:center">Get Started</div>
+    <div class="section-heading" style="max-width:100%;text-align:center;margin-bottom:0">Join Pricely today.</div>
+  </div>
+
+  <div class="auth-card">
+
+    <!-- SIGN IN -->
+    <div id="v-signin">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('v-signin',this)">Sign In</button>
+        <button class="auth-tab" onclick="switchTab('v-register',this)">Create Account</button>
+      </div>
+      <div class="f-alert alert-err" id="si-err">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="si-err-txt"></span>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Email address</label>
+        <input class="f-input" type="email" id="si-email" autocomplete="email" onkeydown="if(event.key==='Enter')doSignIn()"/>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Password</label>
+        <div class="f-wrap">
+          <input class="f-input" type="password" id="si-pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')doSignIn()"/>
+          <button class="f-eye" onclick="togglePw('si-pass',this)" tabindex="-1" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="f-between">
+        <label class="f-remember"><input type="checkbox" id="si-rem"/> Remember me</label>
+        <a class="f-forgot" href="pages/recover.html">Forgot password?</a>
+      </div>
+      <button class="f-submit" id="si-btn" onclick="doSignIn()">Sign In</button>
+      <div class="f-divider"><span>or continue with</span></div>
+      <div class="f-socials">
+        <button class="f-social" id="btn-google" onclick="doSocial('Google',this)" type="button">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G"/>
+          Google
+        </button>
+        <button class="f-social" id="btn-github" onclick="doSocial('GitHub',this)" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </button>
+      </div>
+      <div class="auth-card-foot">No account? <a href="#" onclick="switchTabByName('v-register')">Create one free</a></div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="v-register" style="display:none">
+      <div class="auth-tabs">
+        <button class="auth-tab" onclick="switchTab('v-signin',this)">Sign In</button>
+        <button class="auth-tab active" onclick="switchTab('v-register',this)">Create Account</button>
+      </div>
+      <div class="f-alert alert-ok" id="reg-ok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Account created. Sending verification code...</span>
+      </div>
+      <div class="f-alert alert-err" id="reg-err">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="reg-err-txt"></span>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Full name</label>
+        <input class="f-input" type="text" id="reg-name" autocomplete="name"/>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Email address</label>
+        <input class="f-input" type="email" id="reg-email" autocomplete="email"/>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Password</label>
+        <div class="f-wrap">
+          <input class="f-input" type="password" id="reg-pass" autocomplete="new-password" oninput="checkStr(this.value)"/>
+          <button class="f-eye" onclick="togglePw('reg-pass',this)" tabindex="-1" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="str-track"><div class="str-seg" id="ss1"></div><div class="str-seg" id="ss2"></div><div class="str-seg" id="ss3"></div><div class="str-seg" id="ss4"></div></div>
+        <div class="str-label" id="str-lbl"></div>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Confirm password</label>
+        <div class="f-wrap">
+          <input class="f-input" type="password" id="reg-pass2" autocomplete="new-password"/>
+          <button class="f-eye" onclick="togglePw('reg-pass2',this)" tabindex="-1" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="f-submit" id="reg-btn" onclick="doRegister()">Create Account</button>
+      <div class="auth-card-foot">Already have an account? <a href="#" onclick="switchTabByName('v-signin')">Sign in</a></div>
+    </div>
+
+    <!-- OTP -->
+    <div id="v-otp" style="display:none">
+      <div style="text-align:center;margin-bottom:1.5rem">
+        <div style="font-size:17px;font-weight:700;color:var(--t1);margin-bottom:4px">Verify your identity</div>
+        <div style="font-size:13px;color:var(--t2)" id="otp-desc">Enter the 6-digit code sent to your email.</div>
+      </div>
+      <div class="dev-otp-box" id="dev-otp-box">
+        <div class="dev-otp-label">Your Verification Code</div>
+        <div class="dev-otp-num" id="dev-otp-num"></div>
+        <div class="dev-otp-hint">EmailJS not configured yet — code shown here instead of email.<br>See js/auth.js to enable real email delivery.</div>
+      </div>
+      <div class="f-alert alert-info show" id="otp-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="otp-info-txt">A 6-digit code has been sent to your email.</span>
+      </div>
+      <div class="f-alert alert-err" id="otp-err">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="otp-err-txt"></span>
+      </div>
+      <div class="otp-grid">
+        <input class="otp-cell" maxlength="1" id="oc0" oninput="onOtp(0)" onkeydown="onOtpKey(event,0)" inputmode="numeric" pattern="[0-9]"/>
+        <input class="otp-cell" maxlength="1" id="oc1" oninput="onOtp(1)" onkeydown="onOtpKey(event,1)" inputmode="numeric" pattern="[0-9]"/>
+        <input class="otp-cell" maxlength="1" id="oc2" oninput="onOtp(2)" onkeydown="onOtpKey(event,2)" inputmode="numeric" pattern="[0-9]"/>
+        <input class="otp-cell" maxlength="1" id="oc3" oninput="onOtp(3)" onkeydown="onOtpKey(event,3)" inputmode="numeric" pattern="[0-9]"/>
+        <input class="otp-cell" maxlength="1" id="oc4" oninput="onOtp(4)" onkeydown="onOtpKey(event,4)" inputmode="numeric" pattern="[0-9]"/>
+        <input class="otp-cell" maxlength="1" id="oc5" oninput="onOtp(5)" onkeydown="onOtpKey(event,5)" inputmode="numeric" pattern="[0-9]"/>
+      </div>
+      <div class="otp-timer">Code expires in <span id="otp-cd">10:00</span></div>
+      <button class="f-submit" id="otp-btn" onclick="doVerify()" style="margin-top:1rem">Verify and Continue</button>
+      <div class="otp-bottom">
+        <button class="otp-back-btn" onclick="showView('v-signin')">Back to sign in</button>
+        <button class="otp-resend-btn" id="resend-btn" onclick="doResend()" disabled>Resend code</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer class="site-footer">
+  <div>
+    <div class="footer-brand">
+      <div class="footer-brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="footer-brand-name">Pricely</span>
+    </div>
+    <div class="footer-copy">&copy; 2026 Pricely. All rights reserved.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="pages/recover.html">Support</a>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════
+     SCRIPTS
+══════════════════════════════════ -->
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+// ── Redirect if already logged in ──────────────
+if (AUTH.isLoggedIn()) window.location.href = 'pages/dashboard.html';
+
+// ── State ──────────────────────────────────────
+let pendingEmail = '';
+let pendingName  = '';
+let otpTimerRef  = null;
+let resendTimerRef = null;
+
+// ── Smooth scroll ──────────────────────────────
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Tab helpers ────────────────────────────────
+function showView(id) {
+  ['v-signin','v-register','v-otp'].forEach(v => {
+    const el = document.getElementById(v);
+    if (el) el.style.display = 'none';
+  });
+  document.getElementById(id).style.display = 'block';
+  // Hide all alerts
+  document.querySelectorAll('.f-alert').forEach(a => a.classList.remove('show'));
+}
+
+function switchTab(viewId, btn) {
+  showView(viewId);
+  if (btn && btn.closest('.auth-tabs')) {
+    btn.closest('.auth-tabs').querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+function switchTabByName(viewId) {
+  showView(viewId);
+  const card = document.querySelector('.auth-card');
+  if (card) {
+    const tabs = card.querySelectorAll('.auth-tab');
+    tabs.forEach(t => t.classList.remove('active'));
+    if (viewId === 'v-signin' && tabs[0]) tabs[0].classList.add('active');
+    if (viewId === 'v-register' && tabs[1]) tabs[1].classList.add('active');
+  }
+  scrollTo('auth-section');
+}
+
+function openTab(which) {
+  switchTabByName(which === 'register' ? 'v-register' : 'v-signin');
+}
+
+// ── Password visibility ────────────────────────
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  if (!inp) return;
+  const showing = inp.type === 'password';
+  inp.type = showing ? 'text' : 'password';
+  btn.innerHTML = showing
+    ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+}
+
+// ── Strength ───────────────────────────────────
+function checkStr(pw) {
+  let sc = 0;
+  if (pw.length >= 8) sc++;
+  if (/[A-Z]/.test(pw)) sc++;
+  if (/[0-9]/.test(pw)) sc++;
+  if (/[^A-Za-z0-9]/.test(pw)) sc++;
+  const cols = ['#ef4444','#f59e0b','#3b82f6','#22c55e'];
+  const lbls = ['Weak','Fair','Good','Strong'];
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('ss'+i).style.background = i <= sc ? cols[sc-1] : 'rgba(255,255,255,.07)';
+  }
+  const lbl = document.getElementById('str-lbl');
+  lbl.textContent = sc > 0 ? lbls[sc-1] : '';
+  lbl.style.color  = sc > 0 ? cols[sc-1] : 'var(--t3)';
+}
+
+// ── Alerts ─────────────────────────────────────
+function showAlert(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const span = el.querySelector('span');
+  if (span) span.textContent = msg;
+  el.classList.add('show');
+}
+function hideAlert(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('show');
+}
+
+// ── Button loading ─────────────────────────────
+function setLoad(id, on, text) {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  if (on) {
+    btn._orig = btn.innerHTML;
+    btn.innerHTML = `<span class="spin"></span>&nbsp;${text || 'Please wait...'}`;
+    btn.disabled = true;
+  } else {
+    if (btn._orig) btn.innerHTML = btn._orig;
+    btn.disabled = false;
+  }
+}
+
+// ── OTP timer ──────────────────────────────────
+function startOTPTimer() {
+  clearInterval(otpTimerRef);
+  let secs = 600;
+  const tick = () => {
+    const m = Math.floor(secs / 60), s = secs % 60;
+    const el = document.getElementById('otp-cd');
+    if (el) el.textContent = secs > 0 ? `${m}:${s < 10 ? '0' : ''}${s}` : 'Expired';
+    if (secs <= 0) {
+      clearInterval(otpTimerRef);
+      const ob = document.getElementById('otp-btn');
+      if (ob) { ob.disabled = true; ob.textContent = 'Code expired'; }
+    }
+    secs--;
+  };
+  tick();
+  otpTimerRef = setInterval(tick, 1000);
+  // Enable resend after 30s
+  const rb = document.getElementById('resend-btn');
+  if (rb) rb.disabled = true;
+  setTimeout(() => {
+    const rb2 = document.getElementById('resend-btn');
+    if (rb2) rb2.disabled = false;
+  }, 30000);
+  setTimeout(() => {
+    const oc = document.getElementById('oc0');
+    if (oc) oc.focus();
+  }, 150);
+}
+
+function clearOTPBoxes() {
+  [0,1,2,3,4,5].forEach(i => {
+    const el = document.getElementById('oc'+i);
+    if (el) { el.value = ''; el.classList.remove('bad'); }
+  });
+}
+
+// ── OTP input handling ─────────────────────────
+function onOtp(i) {
+  const el = document.getElementById('oc'+i);
+  if (!el) return;
+  // Only digits
+  el.value = el.value.replace(/\D/, '');
+  if (el.value && i < 5) {
+    const next = document.getElementById('oc'+(i+1));
+    if (next) next.focus();
+  }
+  // Auto-submit on last digit
+  if (i === 5 && el.value) {
+    const code = [0,1,2,3,4,5].map(j => (document.getElementById('oc'+j)||{}).value||'').join('');
+    if (code.length === 6) doVerify();
+  }
+}
+
+function onOtpKey(e, i) {
+  if (e.key === 'Backspace') {
+    const el = document.getElementById('oc'+i);
+    if (el && !el.value && i > 0) {
+      const prev = document.getElementById('oc'+(i-1));
+      if (prev) { prev.value = ''; prev.focus(); }
+    }
+  }
+  // Handle paste
+  if ((e.ctrlKey || e.metaKey) && e.key === 'v') {
+    setTimeout(() => {
+      const text = document.getElementById('oc'+i).value.replace(/\D/g,'');
+      if (text.length > 1) {
+        for (let j = 0; j < 6 && j < text.length; j++) {
+          const c = document.getElementById('oc'+j);
+          if (c) c.value = text[j];
+        }
+        const last = document.getElementById('oc5');
+        if (last) last.focus();
+        const code = [0,1,2,3,4,5].map(j=>(document.getElementById('oc'+j)||{}).value||'').join('');
+        if (code.length === 6) setTimeout(doVerify, 100);
+      }
+    }, 50);
+  }
+}
+
+// ── Prepare OTP ────────────────────────────────
+async function sendOTPFlow(email, name, type) {
+  const otp = AUTH.generateOTP();
+  AUTH.saveOTP(email, otp);
+  AUTH.savePending(email, name);
+  const result = await AUTH.sendOTP(email, name, otp);
+
+  document.getElementById('otp-info-txt').textContent =
+    `A 6-digit code has been sent to ${AUTH.maskEmail(email)}`;
+  document.getElementById('otp-info').classList.add('show');
+
+  if (result.dev) {
+    document.getElementById('dev-otp-box').classList.add('show');
+    document.getElementById('dev-otp-num').textContent = result.otp;
+  } else {
+    document.getElementById('dev-otp-box').classList.remove('show');
+  }
+  return result;
+}
+
+// ── SIGN IN ─────────────────────────────────────
+async function doSignIn() {
+  const email = (document.getElementById('si-email').value || '').trim();
+  const pass  = document.getElementById('si-pass').value || '';
+  hideAlert('si-err');
+
+  if (!email) { showAlert('si-err', 'Please enter your email address.'); return; }
+  if (!AUTH.validEmail(email)) { showAlert('si-err', 'Please enter a valid email address.'); return; }
+  if (!pass) { showAlert('si-err', 'Please enter your password.'); return; }
+
+  setLoad('si-btn', true, 'Signing in...');
+  await sleep(700);
+
+  const user = AUTH.findUser(email, pass);
+  setLoad('si-btn', false);
+
+  if (!user) {
+    showAlert('si-err', 'Incorrect email or password. Please try again.');
+    ['si-email','si-pass'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('error'); setTimeout(() => el.classList.remove('error'), 3000); }
+    });
+    return;
+  }
+
+  pendingEmail = user.email;
+  pendingName  = user.name;
+
+  setLoad('si-btn', true, 'Sending code...');
+  await sendOTPFlow(user.email, user.name, 'login');
+  setLoad('si-btn', false);
+
+  showView('v-otp');
+  startOTPTimer();
+  scrollTo('auth-section');
+}
+
+// ── REGISTER ────────────────────────────────────
+async function doRegister() {
+  const name  = (document.getElementById('reg-name').value || '').trim();
+  const email = (document.getElementById('reg-email').value || '').trim();
+  const pass  = document.getElementById('reg-pass').value || '';
+  const pass2 = document.getElementById('reg-pass2').value || '';
+  hideAlert('reg-err');
+  hideAlert('reg-ok');
+
+  if (!name)  { showAlert('reg-err', 'Please enter your full name.'); return; }
+  if (!AUTH.validEmail(email)) { showAlert('reg-err', 'Please enter a valid email address.'); return; }
+  if (!AUTH.validPass(pass)) { showAlert('reg-err', 'Password must be at least 8 characters.'); return; }
+  if (pass !== pass2) { showAlert('reg-err', 'Passwords do not match. Please try again.'); return; }
+  if (AUTH.emailExists(email)) { showAlert('reg-err', 'An account with this email already exists. Please sign in.'); return; }
+
+  setLoad('reg-btn', true, 'Creating account...');
+  await sleep(700);
+  AUTH.registerUser(name, email, pass);
+  pendingEmail = email.toLowerCase().trim();
+  pendingName  = name;
+  await sendOTPFlow(email, name, 'register');
+  setLoad('reg-btn', false);
+
+  document.getElementById('reg-ok').classList.add('show');
+  setTimeout(() => {
+    showView('v-otp');
+    startOTPTimer();
+    scrollTo('auth-section');
+  }, 1000);
+}
+
+// ── SOCIAL ──────────────────────────────────────
+async function doSocial(provider, btn) {
+  const other = provider === 'Google' ? document.getElementById('btn-github') : document.getElementById('btn-google');
+  btn.disabled = true;
+  if (other) other.disabled = true;
+  btn.innerHTML = `<span class="spin"></span>&nbsp;Connecting...`;
+  await sleep(1000);
+
+  const email = provider.toLowerCase().replace(/\s/g,'') + '@pricely.in';
+  const name  = provider + ' User';
+  if (!AUTH.emailExists(email)) AUTH.registerUser(name, email, 'social-' + Date.now());
+  pendingEmail = email;
+  pendingName  = name;
+
+  // Social: show OTP on screen always
+  const otp = AUTH.generateOTP();
+  AUTH.saveOTP(email, otp);
+  AUTH.savePending(email, name);
+  document.getElementById('dev-otp-box').classList.add('show');
+  document.getElementById('dev-otp-num').textContent = otp;
+  document.getElementById('otp-info-txt').textContent = `Verify your ${provider} sign-in below.`;
+  document.getElementById('otp-info').classList.add('show');
+
+  showView('v-otp');
+  startOTPTimer();
+  scrollTo('auth-section');
+}
+
+// ── VERIFY OTP ──────────────────────────────────
+async function doVerify() {
+  const code = [0,1,2,3,4,5].map(i => (document.getElementById('oc'+i)||{}).value || '').join('');
+  hideAlert('otp-err');
+
+  if (code.length < 6) {
+    showAlert('otp-err', 'Please enter the complete 6-digit code.');
+    return;
+  }
+
+  // Restore pending from localStorage in case of page refresh
+  const pending = AUTH.getPending();
+  if (pending && !pendingEmail) {
+    pendingEmail = pending.email;
+    pendingName  = pending.name;
+  }
+
+  if (!pendingEmail) {
+    showAlert('otp-err', 'Session expired. Please sign in again.');
+    showView('v-signin');
+    return;
+  }
+
+  setLoad('otp-btn', true, 'Verifying...');
+  await sleep(500);
+
+  const result = AUTH.verifyOTP(pendingEmail, code);
+
+  if (!result.ok) {
+    setLoad('otp-btn', false);
+    showAlert('otp-err', result.msg);
+    [0,1,2,3,4,5].forEach(i => {
+      const el = document.getElementById('oc'+i);
+      if (el) { el.classList.add('bad'); setTimeout(() => el.classList.remove('bad'), 2000); }
+    });
+    return;
+  }
+
+  // Success — save session and redirect
+  const users = AUTH.getUsers();
+  const user  = users.find(u => u.email === pendingEmail) || { email: pendingEmail, name: pendingName };
+  AUTH.saveSession(user);
+  AUTH.clearPending();
+  clearInterval(otpTimerRef);
+
+  const btn = document.getElementById('otp-btn');
+  if (btn) { btn.style.background = 'var(--green)'; btn.textContent = 'Verified!'; }
+
+  await sleep(600);
+  window.location.href = 'pages/dashboard.html';
+}
+
+// ── RESEND ──────────────────────────────────────
+async function doResend() {
+  const rb = document.getElementById('resend-btn');
+  if (rb) rb.disabled = true;
+  clearOTPBoxes();
+  hideAlert('otp-err');
+
+  // Restore pending if needed
+  const pending = AUTH.getPending();
+  if (pending && !pendingEmail) { pendingEmail = pending.email; pendingName = pending.name; }
+
+  await sendOTPFlow(pendingEmail, pendingName, 'login');
+  clearInterval(otpTimerRef);
+  startOTPTimer();
+
+  // Countdown for resend button
+  clearInterval(resendTimerRef);
+  let cd = 60;
+  const rb2 = document.getElementById('resend-btn');
+  if (rb2) rb2.textContent = `Resend (${cd}s)`;
+  resendTimerRef = setInterval(() => {
+    cd--;
+    const rb3 = document.getElementById('resend-btn');
+    if (!rb3) { clearInterval(resendTimerRef); return; }
+    if (cd <= 0) {
+      clearInterval(resendTimerRef);
+      rb3.textContent = 'Resend code';
+      rb3.disabled = false;
+    } else {
+      rb3.textContent = `Resend (${cd}s)`;
+    }
+  }, 1000);
+}
+
+// ── Utility ─────────────────────────────────────
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ── Restore pending OTP view if page was refreshed mid-flow ──
+(function() {
+  const pending = AUTH.getPending();
+  const stored  = localStorage.getItem(AUTH.OTP_KEY);
+  if (pending && stored) {
+    try {
+      const d = JSON.parse(stored);
+      if (d.expires > Date.now()) {
+        pendingEmail = pending.email;
+        pendingName  = pending.name;
+        showView('v-otp');
+        document.getElementById('otp-info-txt').textContent =
+          `A 6-digit code has been sent to ${AUTH.maskEmail(pending.email)}`;
+        document.getElementById('otp-info').classList.add('show');
+        startOTPTimer();
+        setTimeout(() => scrollTo('auth-section'), 300);
+      }
+    } catch(e) { AUTH.clearPending(); }
+  }
+})();
+</script>
+</body>
+</html>
